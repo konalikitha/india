@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Indian Culture & Heritage Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            color: #333;
+            background: pink;
+        }
+
+        
+        #homePage {
+            background: url('bg.jpg') no-repeat center center;
+            background-size: cover;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: transparent;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: blue;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: yellow;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            font-weight: bold;
+        }
+
+        .states-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .state-card {
+            background: transparent;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .state-card:hover {
+            transform: scale(1.15);
+        }
+
+        .state-card h2 {
+            font-size: 1.6em;
+            color: purple;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: bold;
+        }
+
+        .state-card:hover h2 {
+            color: red;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .state-card p {
+            display: none;
+        }
+
+        .details-page {
+    display: none;
+    background-size: cover !important;
+      background-position: center;
+    min-height: 100vh;  
+    border-radius: 0;   
+    padding: 40px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+        .details-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+
+        .state-title {
+            font-size: 2.5em;
+            color: DarkMagenta;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .category-card p {
+            font-size: 1em;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+
+   	.subcategory-page {
+    		display: none;
+    		background: pink;     
+   		 min-height: 100vh;    
+   		 border-radius: 0;      
+   		 padding: 40px;
+   		 box-shadow: none;      
+	}
+
+        .subcategory-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .subcategory-title {
+            font-size: 2em;
+            color: Indigo;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .item-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .item-list li {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .item-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ff6b35;
+        }
+
+        .content-section h4 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .content-section p {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="homePage">
+            <header>
+                <h1>🕉️ INDIAN CULTURE AND HERITAGE GUIDE 🕉️</h1>
+                <p class="subtitle">Explore the Rich Traditions and Heritage of India</p>
+            </header>
+
+            <div class="states-grid" id="statesGrid"></div>
+        </div>
+
+        <div id="detailsPage" class="details-page"></div>
+        <div id="subcategoryPage" class="subcategory-page"></div>
+<div id="templePage" class="details-page"></div>
+<div id="placePage" class="details-page"></div>
+    </div>
+
+    <script>
+        const statesData = {
+          
+
+  "ANDHRA PRADESH": {
+    bg:"ap.jpeg",
+                history: "Andhra Pradesh has a rich history dating back to ancient times. The region was ruled by dynasties like the Satavahanas, Ikshvakus, Eastern Chalukyas, and the Vijayanagara Empire. The state was a center of Buddhist learning and culture. The famous Amaravati stupa and Buddhist sites flourished here. In modern times, Andhra Pradesh was reorganized in 2014, with Hyderabad serving as the capital. The state is known for its contributions to classical arts, literature, and its rich Telugu culture.History Of Andhra Pradesh: Know The Rich & Diverse HistoryAndhra Pradesh's history spans ancient kingdoms (Satavahanas, Kakatiyas) through medieval empires (Vijayanagara, Qutb Shahis), British rule, culminating in the modern state's formation from the Telugu-speaking regions of Madras State (Coastal Andhra, Rayalaseema) in 1953 as Andhra State, later merging with Telangana in 1956 to form Andhra Pradesh, a journey marked by rich Telugu culture, language, and distinct regional identities",
+
+temples: [
+  { name: "Tirupati Venkateswara Temple, Tirupati", 
+  img :"tirupati.jpg",
+  description: "Lord Venkateswara (also Balaji, Srinivasa, Govinda) is a manifestation of Lord Vishnu, the presiding deity of the Tirumala temple, worshipped as the destroyer of sins and provider of prosperity in the Kali Yuga. He is depicted in a majestic, standing posture, adorned with jewels, holding a conch (Shankha) and discus (Chakra) in his upper hands, symbolizing creation and protection, and is considered a Swayambhu (self-manifested) deity. "},
+  { name: "Simhachalam Temple, Visakhaptnam",
+   img: "simhachalam.jpg",
+   description:"Simhachalam Temple, near Visakhapatnam, is a significant Hindu shrine dedicated to Lord Varaha Lakshmi Narasimha, an incarnation of Vishnu, known for its hilltop location, intricate Kalinga-Dravidian architecture, and unique tradition of covering the deity with sandalwood paste year-round, revealing the original form only on Akshaya Tritiya. The temple, dating back to the 11th century and rebuilt by the Eastern Ganga dynasty, features stunning stone carvings, a west-facing sanctum, and a famous horse-drawn chariot, making it a major pilgrimage site rich in history and spiritual significance"},
+  { name: "Srisailam Mallikarjuna Temple, Srisailam",
+   img: "mallikarjuna.jpg",
+    description:"The Srisailam Mallikarjuna Temple, located in Andhra Pradesh's Nallamala Hills, is a significant Hindu pilgrimage site dedicated to Lord Shiva (Mallikarjuna) and Goddess Parvati (Bhramaramba), uniquely combining a Jyotirlinga (Shiva's divine abode) and a Shakti Peetha (Parvati's sacred seat) under one roof, featuring ancient Dravidian architecture, rich mythology, and a serene setting on the Krishna River, accessible to all faiths for self-worship."},
+  { name: "Kanaka Durga Temple, Vijayawada", 
+  img: "durga.jpg",
+  description:"The Kanaka Durga Temple in Vijayawada, Andhra Pradesh, is a significant Hindu temple dedicated to Goddess Durga, located atop Indrakeeladri Hill by the Krishna River, known for its self-manifested (Swayambhu) idol and status as one of the 18 Shakti Peethas. It's a major pilgrimage site, especially during Dasara, featuring Dravidian architecture and legends tied to slaying the demon Mahishasura, offering devotees a powerful spiritual experience amidst scenic beauty."},
+  { name: "Srikalahasti Temple, Chittoor", 
+  img: "srikalahasti.jpg", 
+  description:"The Srikalahasti Temple, or Srikalahasteeswara Temple, in Andhra Pradesh is a famous Hindu shrine dedicated to Lord Shiva (as Srikalahasteeswara) and a Pancha Bhoota Sthalam representing the element of Air (Vayu Linga), known for its miraculous flickering lamp and legends involving a spider (Sri), snake (Kala), and elephant (Hasti) worshipping Shiva. It's famous for its intricate Dravidian architecture, the Dakshina Kailasam (Southern Kailash) title, unique Rahu-Ketu Pooja for planetary relief, and spiritual connection to the Kannappa legend."},
+  { name: "Thousand Pillar Temple, Warangal",
+  img:"thousand.jpg",
+  description:"The Thousand Pillar Temple (Rudreshwara Swamy Temple) in Hanamkonda, Telangana, is a 12th-century architectural marvel built by Kakatiya King Rudra Deva, showcasing intricate carvings, perforated screens, and rock-cut elephants, dedicated to Shiva, Vishnu, and Surya with stunning pillar work, a star-shaped plan, and a monolithic Nandi, highlighting exquisite Kakatiya art and a legacy of South Indian temple architecture."},
+  { name: "Sita Ramachandra Swamy Temple, Bhadrachalam",
+  img:"sita.jpg",
+    description:"The Sita Ramachandraswamy Temple, most famously in Bhadrachalam, Telangana, is a significant Hindu pilgrimage site dedicated to Lord Rama, Sita, and Lakshmana, known as the Dakshina Ayodhya (South Ayodhya). Built by Kancharla Gopanna (Bhadrachala Ramadas) in the 17th century on the Godavari riverbank, it features unique architecture with grand gopurams and rich depictions of the Ramayana, drawing huge crowds for festivals like Srirama Navami."},
+  { name  : "Satyanarayana Swamy Temple, Annavaram", 
+  img: "satyanarayana.jpg",
+    description:"The Satyanarayana Swamy Temple, most famously at Annavaram in Andhra Pradesh, is a significant Hindu pilgrimage site dedicated to Lord Vishnu (as Satyanarayana), known for its unique chariot-shaped, two-tiered structure on Ratnagiri Hill, housing a divine trinity form (Vishnu-Shiva-Brahma) in its central sanctum and a powerful Yantra below, attracting thousands for blessings and the popular Satyanarayana Vratam ritual for prosperity."},
+],
+
+places: [
+{name:"Araku Valley",
+img:"araku.jpeg",
+descrition:"Araku Valley, the Ooty of Andhra Pradesh, is a scenic hill station in Andhra Pradesh's Eastern Ghats known for its cool climate, coffee plantations, lush forests, waterfalls, and rich tribal culture. Located about 111 km from Visakhapatnam, it offers picturesque views, serene streams, and unique tribal experiences like the Dhimsa dance and handicrafts at the Tribal Museum, making it a popular eco-tourism spot for nature lovers and culture enthusiasts."},
+{name: "Borra Caves",
+img: "borra.jpg",
+description:"Borra Caves are India's deepest limestone caves in Andhra Pradesh's Ananthagiri Hills, famous for stunning stalactite/stalagmite formations, geological significance (karst topography), and ancient human settlements (Paleolithic tools). Formed by the Gosthani River, they feature chambers with formations resembling gods, animals, and more, plus a sacred Shiva Lingam revered by locals, attracting tourists for their natural beauty, history, and cultural stories."},
+{ name: "lambasingi",
+img: "lambasingi.jpeg",
+description:"Lambasingi, the Kashmir of Andhra Pradesh, is a cool, misty hill village in the Eastern Ghats known for its stunning foggy mornings, coffee/pepper plantations, and unique winter snowfall potential, offering lush greenery, waterfalls (Kothapalli), reservoirs, and trekking amidst hills and valleys, ideal for nature lovers seeking a serene escape near Visakhapatnam."},
+{name: "Horsley Hills",
+img:"horsley.jpg",
+description:"Horsley Hills is a scenic hill station in Andhra Pradesh, known as the Ooty of Andhra for its cool climate, eucalyptus forests, and panoramic views, offering a mix of nature and adventure with activities like trekking, zorbing, and visiting viewpoints and wildlife, making it a popular getaway from the plains. It's part of the Eastern Ghats, located near the AP-Karnataka border, famous for its rich biodiversity, unique trees, and serene atmosphere."},
+{name: "Visakhapatnam Beaches",
+img: "vizagbeach.jpg",
+description:"Vizag's beaches, like the popular Ramakrishna (RK) Beach, offer a vibrant mix of city life and natural beauty with soft sands, street food, and sunset views, while beaches like Rushikonda provide golden sands and water sports, and Bheemili offers historic Dutch ruins and river-meets-sea tranquility; they are known for picturesque scenery, cool breezes, and activities from strolling to surfing, though swimming safety varies."
+},
+{name: "Maredumilli",
+img: "maredumilli.jpg",
+description:"Maredumilli is a picturesque forest area in Andhra Pradesh's East Godavari district, known for its stunning natural beauty, including semi-evergreen forests, undulating terrain, diverse biodiversity, and numerous waterfalls like Jalatharangini and Amruthadhara, making it a popular eco-tourism spot for trekking, nature walks, experiencing tribal culture, and enjoying local delicacies like bamboo chicken, ideal for adventure seekers and nature lovers."},
+],
+ 
+                dance: {
+                    name: "Kuchipudi",
+                    images: ["k.jpeg", "k1.jpeg", "k2.jpeg", "k3.jpeg"],
+                description: "Kuchipudi is a classical dance form that originated in the village of Kuchipudi in Andhra Pradesh. It combines graceful movements with dramatic elements and is known for its quick footwork, fluid movements, and expressive storytelling. Dancers perform on a brass plate while balancing a pot of water on their head in certain sequences. The dance includes both pure dance (nritta) and expressive dance (nritya), depicting stories from Hindu mythology. Kuchipudi is recognized as one of India's eight major classical dance forms."
+                }
+            },
+           
+
+ "RAJASTHAN": {
+     bg:"rj.jpg",
+                history: "Rajasthan, the Land of Kings, has a rich history dating back to the Indus Valley Civilization. The region was ruled by various Rajput dynasties including the Chauhans, Rathores, and Sisodias. Famous for its valor and chivalry, Rajasthan saw numerous battles and witnessed the rise of magnificent forts and palaces. The state came into existence on March 30, 1949, when various princely states merged together.Rajasthan's history spans millennia, from Indus Valley settlements (Kalibangan) to powerful Rajput kingdoms (Chauhans, Guhilots) known for chivalry, followed by Mughal influence via alliances and conflicts (Maharana Pratap vs. Akbar), leading to the formation of the modern state in 1949, a land rich in warrior legends, vibrant culture, and historical forts. ",
+                
+temples: [
+{name:"Brahma Temple, Pushkar", 
+img: "brahma.jpg",
+description:"The Brahma Temple in Pushkar is a rare, ancient Hindu shrine dedicated to Lord Brahma, the creator, known for its distinct red spire, marble construction, and four-faced idol within the sanctum, featuring intricate carvings and a unique Rajasthani architectural style near the sacred Pushkar Lake, offering a profound spiritual experience amidst its rich history of destruction and rebuilding. "},
+{name:"Dilwara Temples, Mount Abu",
+img: "dilwara.jpg",
+description:"The Dilwara Temples in Mount Abu, Rajasthan, are a group of exquisite Jain temples renowned for their stunningly intricate marble carvings, delicate craftsmanship, and serene beauty, built between the 11th and 13th centuries by the Chalukya dynasty, showcasing detailed ceilings, pillars, and mythological scenes, making them a significant pilgrimage site and architectural marvel."},
+{name: "Karni Mata Temple, Bikaner",
+img:"karni.jpg",
+description:"The Karni Mata Temple in Deshnoke, near Bikaner, Rajasthan, is a famous Hindu temple dedicated to Karni Mata (an incarnation of Durga) and is globally known as the Rat Temple for the thousands of revered rats (kabbas) living within. Built in ornate Mughal/Rajput style with marble and silver-plated doors depicting legends, it attracts devotees and tourists seeking blessings, especially for the auspicious sight of rare white rats amidst the black ones. "},
+{name: "Eklingji Temple, Udaipur",
+img: "eklingji.jpg",
+description:"The Eklingji Temple near Udaipur is an ancient, revered Hindu shrine dedicated to Lord Shiva (as Eklingji), built in 734 AD by Bappa Rawal, serving as the spiritual center for Mewar rulers with intricate marble/sandstone architecture, a four-faced black marble idol, numerous smaller shrines, and a significant spiritual draw, attracting devotees for rituals and peace."},
+{name: "Ranakpur Jain Temple, Rajastha",
+img: "jain.jpg",
+description:"The Ranakpur Jain Temple is a 15th-century architectural marvel in Rajasthan dedicated to the first Tirthankara, Rishabdeva. Known for its intricate carvings and 1,444 unique pillars, it was commissioned by a minister named Darna Shah under the patronage of the ruler Rana Kumbha. The temple is a significant pilgrimage site for Jains and is also a major tourist attraction due to its stunning design."},
+],
+               
+ places: [
+{name:"Jaipur - The Pink City",
+img: "jaipur.jpeg",
+description:"Jaipur, the capital of Rajasthan, India, is famously known as the Pink City because its buildings were painted a terracotta pink in 1876 to welcome Queen Victoria and Prince Albert, symbolizing hospitality, a tradition that continues today. Founded by Maharaja Sawai Jai Singh II, it's a city rich in royal heritage, featuring grand forts (like Amber Fort), stunning palaces (like Hawa Mahal & City Palace), vibrant bazaars, and intricate architecture, making it a major tourist destination."},
+{name: "Udaipur - City of Lakes",
+img : "udaipur.jpeg",
+description:"Udaipur, Rajasthan, is famously known as the City of Lakes (and also the White City) due to its numerous interconnected, man-made lakes like Lake Pichola and Fateh Sagar, set amidst the Aravalli Hills, offering stunning scenery, serene boat rides, reflecting palaces (like City Palace), and a romantic ambiance, earning it comparisons to Venice. These lakes, built by Maharana Udai Singh II, cool the city and enhance its beauty, making it a major tourist destination for its royal heritage and natural charm."},
+{name: "Jaisalmer - The Golden City",
+img: "jaisalmer.jpg",
+description:"Jaisalmer is nicknamed the Golden City due to its buildings made of yellow sandstone that glow in the sunlight, its location in the Thar Desert, and the golden hues of the surrounding sand dunes. It is a city in western Rajasthan, India, known for its stunning architecture, rich culture, and historic sites like the Jaisalmer Fort, ornate havelis, and ancient temples." },
+{name: "Jodhpur - The Blue City",
+img: "jodhpur.jpeg ",
+description:"Jodhpur, India, is famously called the Blue City due to the striking azure-painted houses in its old town, a tradition started by Brahmins to signify their caste and keep homes cool, also believed to repel termites, creating a blue sea of buildings beneath the imposing Mehrangarh Fort, a major attraction in Rajasthan."},
+ {name:"Ranthambore National Park",
+ img:"nationalpark.jpeg",
+description:"Ranthambore National Park in Rajasthan, India, is a famous wildlife sanctuary, renowned globally as one of the best places to see wild Bengal tigers in their natural habitat, featuring diverse landscapes with ruins and lakes amidst the Aravali & Vindhya hills. Established as a Project Tiger reserve, it offers thrilling jeep safaris across its 10 zones, boasting a rich variety of mammals (sambar deer, leopards), reptiles (crocodiles), and over 300 bird species, with winter (Oct-Mar) being the ideal time for visits."},
+{name: "Mehrangarh Fort",
+img:"mehrangarh.jpeg",
+description:"Mehrangarh Fort, a massive 15th-century fort in Jodhpur, Rajasthan, India, built by Rao Jodha, is one of India's largest and most formidable, perched atop a hill, known for its huge walls, intricate palaces (like Sheesh Mahal & Phool Mahal), panoramic views of the blue city, and history as the Rathore clan's stronghold, now housing a museum.  "},
+],
+               
+ dance: {
+name: "Ghoomar",
+images: ["G.jpg", "g1.jpg", "g2.jpeg", "g3.jpg"],
+ 
+description: "Ghoomar is a traditional folk dance of Rajasthan performed by women in swirling robes. The dancers pirouette gracefully, with their colorful ghagras (long skirts) flowing elegantly. This dance is performed on special occasions like weddings and festivals. The name comes from 'ghoomna', meaning to twirl. It gained international recognition through Bollywood and is now a symbol of Rajasthani culture."
+                }
+            },
+           
+
+ "TAMIL NADU": {
+     bg:"tn.jpg",
+                history: "Tamil Nadu has one of the oldest civilizations in the world, with a history spanning over 2000 years. The region was ruled by the Chola, Chera, and Pandya dynasties. The Chola Empire was particularly renowned for its architectural achievements and naval prowess. Tamil culture, literature, and the Tamil language have ancient roots dating back to the Sangam period (300 BCE to 300 CE).Tamil Nadu, a vibrant South Indian state on the Bay of Bengal, is famed for its ancient Dravidian culture, rich history (Chera, Chola, Pandya kingdoms), classical arts (Bharatanatyam, Carnatic music), intricate temple architecture (Gopurams), delicious cuisine, and diverse landscapes including beaches, hills (Ooty, Kodaikanal), and wildlife, all centered around its capital, Chennai, offering a unique blend of tradition and modernity. ",
+                
+
+
+temples: [
+    {name:"Meenakshi Temple, Madurai",
+    img:"madurai.jpg",
+    description:"The Meenakshi Temple in Madurai is a magnificent Dravidian architectural complex dedicated to Goddess Meenakshi (Parvati) and Lord Sundareswarar (Shiva), famous for its towering, colorful gopurams (gateways), intricate sculptures (over 33,000!), the Hall of a Thousand Pillars, musical pillars, and the sacred Golden Lotus Pond (Potramarai Kulam), serving as a vibrant hub of worship and art in the heart of Tamil Nadu. "},
+     {name:"Brihadeeswarar Temple, Thanjavur",
+     img:"brihadeeswara.jpeg",
+    description:"The Brihadeeswarar Temple in Thanjavur, a UNESCO World Heritage Site, is a magnificent 11th-century Hindu temple dedicated to Lord Shiva, built by Chola King Rajaraja I; known as the Big Temple, it's a masterpiece of Dravidian architecture featuring a towering Vimana (tower) and housing the largest Shiva Lingam, with its design unique for not casting a shadow at noon.  "},
+    {name: "Shore Temple, Mahabalipuram",
+    img:"shore.jpeg",
+    description:"The Shore Temple in Mahabalipuram is an 8th-century, UNESCO World Heritage Site, built from granite by the Pallava dynasty (King Rajasimha) as one of South India's earliest structural temples, featuring intricate carvings dedicated to Shiva and Vishnu, set dramatically on the Bay of Bengal shoreline, showcasing early Dravidian architecture with pyramidal towers and weathered beauty.  "},
+    {name: "Ramanathaswamy Temple, Rameswaram",
+    img:"rameswar.jpeg ",
+    description:"The Ramanathaswamy Temple in Rameswaram, Tamil Nadu, is a significant Hindu pilgrimage site dedicated to Lord Shiva, famed as one of the 12 Jyotirlingas and a Char Dham site, known for its stunning architecture, especially its immense, intricately carved corridors (the world's longest), and its connection to the Ramayana, where Lord Rama worshipped Lord Shiva. Devotees perform rituals including holy dips in 22 sacred wells (teerthams) before praying to the two main lingams, the Ramalingam (made by Sita) and the Vishulingam (brought by Hanuman).  "},
+    {name: "Kapaleeshwarar Temple, Chennai",
+ img:"Kapaleeswarar.jpg",
+    description:"The Kapaleeshwarar Temple in Mylapore, Chennai, is an ancient, magnificent Dravidian-style Hindu temple dedicated to Lord Shiva (Kapaleeshwarar) and Goddess Parvati (Karpagambal), famous for its towering, intricately carved gopuram (gateway tower) depicting Puranic stories, vibrant sculptures, and a sacred tank, attracting devotees with its profound spirituality, history (Pallava/Vijayanagara origins), and cultural significance as a spiritual heart of Chennai.  "},
+],
+                places: [
+                    {name:"Marina Beach, Chennai",
+                    img:"marina.jpeg ",
+    description:"Marina Beach in Chennai is India's longest and the world's second-longest natural urban beach, a 13km sandy stretch along the Bay of Bengal known for its bustling promenade, vibrant atmosphere, statues of leaders, food stalls, and sunrise views, though not for swimming due to strong undercurrents, serving as a popular spot for strolling, skating, and family outings.  "},
+    {name: "Ooty-The Queen of Hill Stations",
+    img:"ooty.jpeg",
+    description: "Ooty, the Queen of Hill Stations, describes Udhagamandalam in Tamil Nadus Nilgiri mountains as Indias premier cool retreat, famous for its misty tea gardens, eucalyptus forests, colonial charm, and the UNESCO World Heritage Nilgiri Mountain Railway, offering serene landscapes, lush greenery, and pleasant weather ideal for escaping the plains."},
+    {name: "Kodaikanal",
+    img:"kondaikanal.jpeg",
+    description:"Kodaikanal, the Princess of Hill Stations, is a popular, picturesque hill resort in Tamil Nadu's Palani Hills, known for its cool climate, lush green landscapes, waterfalls, and serene lakes, offering stunning natural beauty, trekking opportunities (like Dolphin's Nose), pine forests, and attractions like Coaker's Walk and Pillar Rocks, established by British officials as a summer retreat in 1845."},
+    {name: "Mahabalipuram",
+    img:"mahabalipuram.jpeg",
+    description:"Mahabalipuram (or Mamallapuram) is a historic coastal town in Tamil Nadu, famous for its stunning 7th-8th century Pallava dynasty rock-cut temples, monolithic structures, and intricate sculptures, all part of a UNESCO World Heritage site, showcasing Dravidian architecture and mythology with significant sites like the Shore Temple and Five Rathas. Once a bustling port, it's now a key cultural destination, offering history, beaches, and spiritual significance, attracting tourists and pilgrims alike.   "},
+    {name: "Kanyakumari",
+    img:"kanyakumari.jpg ",
+    description:"Kanyakumari (Cape Comorin) is India's southernmost tip, famous for where the Arabian Sea, Bay of Bengal, and Indian Ocean meet, offering unique sunrise/sunset views, colorful beaches, and significant Hindu pilgrimage sites like the Kanyakumari Temple, Vivekananda Rock Memorial, and Thiruvalluvar Statue. This culturally rich town in Tamil Nadu blends natural beauty, spiritual importance, and historical significance, known for its unique hues of sand and water where the seas meet.  "},
+    {name:"Thanjavur Palace",
+    img:"thanjavur.jpg",
+    description:"The Thanjavur Palace (Maratha Palace) is a sprawling historic complex in Tamil Nadu, built by Nayak and Maratha rulers, featuring grand halls like the Durbar Hall, the Saraswathi Mahal Library (ancient manuscripts), an Art Gallery with Chola/Nayak/Maratha artifacts, Sangeetha Mahal, and unique structures like observation towers, housing the Maratha royal family and showcasing intricate architecture with a mix of styles and a famous whale skeleton.  "},
+    ],
+                dance: {
+                    name: "Bharatanatyam",
+                    images: ["b.jpeg","b1.jpeg","b2.jpeg","b3.jpeg"],
+                    description: "Bharatanatyam is one of the oldest classical dance forms of India, originating from Tamil Nadu. It is a highly stylized dance form with fixed upper torso, bent legs, and sophisticated footwork. The dance involves intricate hand gestures (mudras), facial expressions (abhinaya), and body movements that tell mythological stories. Traditionally performed in temples, it has now become a celebrated art form worldwide."
+                }
+            },
+            "KERALA": {
+                bg:"kerala.jpg",
+                history: "Kerala, known as 'God's Own Country', has a unique history influenced by various cultures including the Romans, Arabs, Chinese, and Europeans. The region was famous for its spice trade. Kerala was formed on November 1, 1956, by merging the Malabar district, Travancore-Cochin, and the taluk of Kasaragod. The state has the highest literacy rate in India and is known for its progressive social reforms.Kerala, known as God's Own Country, is a lush, tropical Indian state famous for its serene backwaters, spice plantations, Ayurvedic traditions, and vibrant culture, located on Indias southwestern coast with stunning beaches, hills, and forests, recognized globally for its natural beauty, high literacy, and as a pioneer in responsible tourism. ",
+                temples: [
+                    {name:"Padmanabhaswamy Temple, Thiruvananthapuram",
+                    img:"padma.jpeg",
+    description:"The Sree Padmanabhaswamy Temple in Thiruvananthapuram, Kerala, is a famous Hindu temple dedicated to Lord Vishnu (Padmanabha), known for its unique Kerala-Dravidian architecture, intricate stone carvings, and immense hidden wealth, making it one of the world's richest religious sites; it's a major pilgrimage center with strict dress codes and traditions, featuring grand gateways and a reclining deity on the serpent Anantha."},
+    {name: "Sabarimala Temple", 
+    img:"sabarimala.jpg",
+    description:"Sabarimala is a famous Hindu pilgrimage site in Kerala, India, dedicated to Lord Ayyappa, son of Shiva & Vishnu's Mohini form, known for its rigorous 41-day pilgrimage involving barefoot trekking through forests and climbing 18 sacred steps (Pathinettu Padi) to reach the sanctum, symbolizing spiritual discipline and overcoming life's obstacles, attracting millions seeking blessings, especially during the Mandala-Makaravilakku season.   "},
+    {name:"Guruvayur Temple",
+    img:"guru.jpeg",
+    description:"Guruvayur Temple (Sree Krishna Temple) in Kerala is a major pilgrimage site dedicated to Lord Krishna, known as the Dwaraka of the South. Famous for its ancient idol (believed to be 5,000+ years old) and strict Hindu rituals, it's called Bhuloka Vaikunta (Vishnu's abode on Earth), attracting millions with its architecture, golden flagstaff, and spiritual significance, requiring modest dress for entry."},
+    {name: "Attukal Bhagavathy Temple",
+    img:"attu.jpg ",
+    description:"The Attukal Bhagavathy Temple in Thiruvananthapuram, Kerala, is a famous Hindu shrine dedicated to Goddess Bhadrakali (Kannaki), known as the Sabarimala of Women for attracting millions of female devotees, especially during the annual Attukal Pongala festival, which holds a Guinness World Record for the largest gathering of women for a religious event, involving cooking offerings to the Goddess. The temple combines Kerala and Tamil architecture and is associated with the epic Silapathikaram, where Kannaki is an incarnation of Parvati, symbolizing divine feminine power and wish fulfillment"},
+    {name: "Ettumanoor Mahadeva Temple",
+    img:"ettu.jpeg",
+    description:"The Ettumanoor Mahadeva Temple in Kottayam, Kerala, is an ancient, architecturally stunning Shiva temple famous for its exquisite Dravidian murals, especially the cosmic dance of Shiva (Pradosha Nritham) fresco, intricate wood carvings, and the legend of the seven-and-a-half golden elephants (Ezhara Ponnana) displayed during festivals. Rebuilt in 1542 AD, it's a significant pilgrimage site where the Pandavas and Sage Vyasa are believed to have worshipped, known for its positive energy, divine architecture, and rituals like Thulabharam.  "},
+],
+                places: [
+                    {name:"Backwaters of Alleppey",
+                    img:"back.jpg ",
+    description:"The Backwaters of Alleppey (Alappuzha) are a serene, labyrinthine network of canals, rivers, and lakes in Kerala, India, famous for their tranquil beauty, lush coconut palms, paddy fields, and glimpses into local village life, best experienced on traditional houseboats (Kettuvallams) for overnight stays or shorter trips, offering unique relaxation and stunning sunsets, earning it the nickname Venice of the East. "},
+    {name:"Munnar Tea Gardens",
+    img:"munnar.jpg ",
+    description:"Munnar's Tea Gardens are sprawling, lush green landscapes in Kerala's Western Ghats, famous for their rolling hills blanketed in tea bushes, misty valleys, and cool climate, offering breathtaking views, nature walks, tea factory tours, and glimpses into tea processing, creating a serene, photogenic environment perfect for nature lovers and a key part of Munnar's identity as a major tea-producing region."},
+    {name:"Kovalam Beach",
+    img:"kovalam.jpeg ",
+    description:" Kovalam Beach, near Thiruvananthapuram, Kerala, is a world-famous crescent-shaped coastline with three distinct beaches (Lighthouse, Hawa, Samudra), known for calm waters, white sands, and stunning sunsets, offering activities like swimming, sunbathing, water sports (surfing, parasailing), Ayurvedic massages, and vibrant nightlife with beachfront cafes and restaurants. A massive rocky promontory creates a sheltered bay perfect for bathing, while its iconic lighthouse provides panoramic views, making it a top destination for relaxation and adventure."},
+    {name:"Periyar Wildlife Sanctuary",
+    img:"periyar.jpg ",
+    description:"Periyar Wildlife Sanctuary, also known as the Periyar Tiger Reserve, is a biodiverse protected area in Kerala's Western Ghats, famous for its elephants, tigers, and rich flora, centered around the artificial Periyar Lake, offering boat safaris, trekking, and nature walks for wildlife viewing and adventure in the lush evergreen and deciduous forests "},
+    {name:"Fort Kochi",
+    img:"fort.jpeg",
+    description:"Fort Kochi is a historic, vibrant neighborhood in Kochi, India, famous for its rich colonial past (Portuguese, Dutch, British), iconic Chinese fishing nets, unique blend of cultures, and thriving art scene, offering visitors cobblestone streets, heritage buildings, art galleries, spice markets, and cultural performances like Kathakali. It's a cultural melting pot and a key part of Old Cochin, showcasing centuries of trade and diverse influences.   "},
+    {name:"Wayanad",
+    img:"wayanad.jpg ",
+    description:"Wayanad is a picturesque, green district in Kerala's Western Ghats, known for its lush forests, rolling hills, spice plantations (coffee, tea, pepper), wildlife sanctuaries (tigers, elephants), ancient caves (Edakkal), waterfalls, and rich tribal culture, offering a blend of natural beauty, adventure, and history with its headquarters in Kalpetta. "},
+    {name:"Varkala Beach",
+    img:"varkala.jpg ",
+    description:"Varkala Beach, also known as Papanasam Beach, is a unique Kerala destination famous for its stunning red laterite cliffs overlooking the Arabian Sea, offering beautiful sunsets, spiritual vibes, and adventure activities like surfing, alongside cliffs lined with shops, cafes, and resorts. It's a blend of natural beauty, spiritual significance (believed to wash away sins), and bohemian charm, perfect for relaxing, swimming, shopping, and experiencing local food and Ayurvedic treatments, with distinct North (bustling) and South (quieter) cliff areas. "},
+],
+                dance: {
+                    name: "Kathakali",
+                    images: ["ka.jpg", "ka1.jpeg", "ka2.jpeg", "ka3.jpg"],
+                    description: "Kathakali is a classical dance-drama known for its elaborate costumes, intricate makeup, and detailed gestures. Performers wear massive headgear and skirts, with faces painted in vivid colors representing different character types. The dance combines storytelling through hand gestures, facial expressions, and body movements, typically depicting episodes from Hindu epics like Ramayana and Mahabharata. The makeup alone can take several hours to complete."
+                }
+            },
+            "GUJARAT": {
+                 bg:"gujarat.jpeg",
+                history: "Gujarat has been a major center of trade and commerce for millennia. The Indus Valley Civilization thrived here at sites like Lothal and Dholavira. The region was ruled by various dynasties including the Mauryas, Solankis, and later the Gujarat Sultanate. Mahatma Gandhi, the Father of the Nation, was born in Gujarat. The state was formed on May 1, 1960, and is known for its entrepreneurial spirit.Gujarat's history spans from ancient Indus Valley Civilization sites (like Lothal) through powerful empires (Mauryan, Gupta) and the vibrant Gujarat Sultanate (1407-1573) that fostered trade, to Mughal rule, British colonization, and finally, its formation as a modern Indian state, named after the ruling Gurjara tribes of the medieval era, always known as a significant maritime and trade hub.  ",
+    temples: [
+    {name:"Somnath Temple",
+    img:"somnath.jpeg ",
+    description:"The Somnath Temple in Gujarat is a significant Hindu pilgrimage site dedicated to Lord Shiva, considered the first of the twelve holy Jyotirlingas. Located in Prabhas Patan near Veraval, it is known for its spiritual importance, intricate architecture, and history of being rebuilt multiple times after destruction. The temple's historical and religious significance stems from mythological tales, including the legend of the Moon God (Som) worshipping Shiva here to be free from a curse.  "},
+    {name: "Dwarkadhish Temple", 
+    img:"dwarkadhish.jpg",
+    description:"The Dwarkadhish Temple (Jagat Mandir) in Dwarka, Gujarat, is a major Hindu pilgrimage site dedicated to Lord Krishna as King of Dwarka, famous for its ancient origins (potentially 200 BCE) and Chalukya architecture, featuring a five-story shrine, 72 pillars, a 43m high spire, and two gates (Swarga & Moksha Dwara). It's a key part of the Char Dham circuit, built on the site of Krishna's palace, and includes smaller shrines for other deities like Subhadra and Balarama. "},
+    {name:"Akshardham Temple, Gandhinagar", 
+    img:" akshardham.jpg",
+    description:"Akshardham is a majestic, intricately carved stone structure that stands amid sprawling gardens set in a 23-acre plot at Gandhinagar (Gandhinagar district). It is built in 6000 tonnes of pink sandstone and not a bit of steel has been used. The temple is 108 ft in height, 240 ft in length, and 131 ft in width. A point worth noting is that this modern monument to Hinduism was built as per the injunctions of Vastu Shastra. The monument enshrining the seven-foot high, gold-leafed Murti (idol) of Lord Swaminarayan is the focal point of the complex. "},
+    {name:"Sun Temple, Modhera",
+    img:"sun.jpg ",
+    description:"The Sun Temple at Modhera, Gujarat, is an exquisite 11th-century Hindu temple dedicated to the Sun God, Surya, built by King Bhima I of the Solanki dynasty in the Maru-Gurjara style, famous for its intricate sandstone carvings, east-facing sanctum, assembly hall (Sabhamandapa), and the stunning stepwell (Suryakund) with 108 miniature shrines, representing a peak of Indian architecture. "},
+    {name: "Ambaji Temple",
+img:" ambaji.jpg",
+    description:"The Ambaji Temple in Gujarat, India, is a highly revered Hindu pilgrimage site dedicated to Goddess Amba (Shakti), considered one of the 51 Shakti Peethas, where it's believed the heart of Sati fell. Located near the Rajasthan border, this white marble temple with a gold spire is known for its spiritual significance, natural setting on Arasur Hills, and vibrant Navratri celebrations, attracting devotees from all over for its ancient power and blessings."},],
+                places: [
+                    {name:"Rann of Kutch",
+                    img:"rann.jpg",
+    description:"The Rann of Kutch is a large, seasonal salt marsh in western India, known for its seasonal transformation into a vast white desert during the summer. Located in the Thar Desert in the Kachchh district of Gujarat, it is one of the largest salt deserts in the world and includes the Great Rann, Little Rann, and Banni grasslands. During the monsoon season, the area becomes a vast, shallow lake, which then dries up to leave a flat, white expanse of salt crystals in the dry season. The region is also known for its cultural significance, historic sites, and as a habitat for the endangered Asiatic wild ass. "},
+    {name: "Gir National Park (Asiatic Lions)", 
+    img:"gir.jpg ",
+    description:"The Asiatic Lions are mammalian carnivore species with an average lifespan of 16 to 18 years. They once walked all over the Middle East to India. Now only a small fraction of them survive in Gir National Park, also known as Sasan GIR in the Junagadh district of Gujarat. "},
+    {name:"Sabarmati Ashram, Ahmedabad", 
+    img:"gandhi.jpg",
+    description:"Sabarmati Ashram, also known as Gandhi Ashram, is a historic site in Ahmedabad, Gujarat, on the banks of the Sabarmati River, that served as Mahatma Gandhi's residence and headquarters for the Indian independence movement from 1917 to 1930. This peaceful, self-sufficient community was central to developing his philosophy of nonviolence, served as the starting point for the iconic Dandi March (Salt Satyagraha) in 1930, and now functions as a museum preserving Gandhi's legacy with archives, photos, and artifacts, inspiring visitors with his life and ideals. "},
+    {name:"Statue of Unity", 
+    img:"statue.jpg",
+    description:"The Statue of Unity is the world's tallest statue (182m) honoring India's first Deputy PM, Sardar Vallabhbhai Patel, designed by sculptor Ram V. Sutar, featuring a bronze-clad structure on a river island in Gujarat, showcasing modern engineering with a museum and interactive exhibits celebrating Patel's role in unifying India, making it a major tourist attraction near the Sardar Sarovar Dam. "},
+    {name:"Champaner-Pavagadh", 
+    img:"champaner.jpg ",
+    description:"Champaner-Pavagadh Archaeological Park in Gujarat, India, is a UNESCO World Heritage Site featuring a unique blend of prehistoric sites, a hilltop fortress, and the ruins of a 16th-century capital, showcasing ancient Hindu, Jain, and Islamic architectural styles with significant religious structures like the Jami Masjid and Mahakali Temple, all set within a diverse landscape. "},
+    {name:"Dwarka", 
+     img:"dwaraka.jpeg",
+    description:"Dwarka is an ancient, sacred coastal city in Gujarat, India, known as Lord Krishna's legendary kingdom, meaning gateway to heaven, and is a major Hindu pilgrimage site (Char Dham) featuring the famous Dwarkadhish Temple (Jagat Mandir). Mythologically, it was submerged after Krishna's departure, with underwater archaeology revealing ancient structures and anchors suggesting a grand port city that was a key trade hub in the Mahabharata era, attracting historians and archaeologists for centuries. "},
+    {name:"Saputara Hill Station",
+     img:"saputara.jpg",
+    description:"Saputara is a planned hill station in Gujarat's Dang district, located in the Western Ghats at an altitude of about 1,000 meters. Its name means Abode of Serpents due to the snake image on the Sarpagana River, which is worshipped by the local Adivasis. The resort offers amenities like hotels, parks, and a museum, with attractions including Sunrise and Sunset Points, Saputara Lake, and Vansda National Park. "},],
+                dance: {
+                    name: "Garba and Dandiya",
+                    images: ["d.jpg","d1.jpg","d2.jpg","d3.jpg"],
+                    description: "Garba and Dandiya Raas are traditional folk dances of Gujarat, performed especially during Navratri. Garba involves circular movements where dancers move in circles, clapping rhythmically. Dandiya is performed with decorated sticks, where partners strike each other's sticks in rhythm. Both dances celebrate the divine feminine energy and are characterized by colorful traditional attire, energetic movements, and folk music. These dances have become popular worldwide among the Gujarati diaspora."
+                }
+            },
+            "MAHARASHTRA": {
+                bg:"maharashtra.jpeg",
+                history: "Maharashtra has a glorious history with powerful empires like the Marathas. Chhatrapati Shivaji Maharaj established the Maratha Empire in the 17th century, challenging Mughal dominance. The region also saw the rule of the Satavahanas, Chalukyas, and Rashtrakutas. Mumbai, the capital, was developed by the British and became the commercial capital of India. Maharashtra was formed on May 1, 1960.Maharashtra's history spans millennia, from ancient Satavahana rule and medieval dynasties (Rashtrakutas, Yadavas) to the powerful Maratha Empire under Shivaji Maharaj in the 17th century, establishing regional identity; later under British rule, it saw significant cultural movements and urbanization, culminating in the formation of the modern state on May 1, 1960, after separating from Bombay State.",
+                temples: [
+                    {name:"Siddhivinayak Temple, Mumbai", 
+                     img:"siddhivinayak.jpeg",
+    description:"The Siddhivinayak Temple in Prabhadevi, Mumbai, is a highly revered Hindu shrine dedicated to Lord Ganesha, the remover of obstacles, famous for granting wishes (Siddhi) and attracting millions of devotees, including celebrities, with its unique black stone idol, intricate carvings, and blend of traditional and modern architecture, especially busy on Tuesdays for Ganesha worship. "},
+    {name:"Trimbakeshwar Temple, Nashik", 
+     img:"trimbakeshwar.jpg",
+    description:"Trimbakeshwar Temple in Nashik, Maharashtra, is a highly revered Hindu pilgrimage site, home to one of the twelve Jyotirlingas of Lord Shiva, uniquely manifesting as a three-faced lingam symbolizing Brahma, Vishnu, and Shiva (Tridev). Built in the 18th century by Peshwa Balaji Baji Rao in the Hemadpanthi style, it's a significant spiritual landmark at the foothills of the Brahmagiri Hills, the source of the holy Godavari River, known for ancient rituals like Kaal Sarp Dosh Puja and attracting devotees for its divine atmosphere and intricate architecture. "},
+    {name:"Mahalaxmi Temple, Kolhapur", 
+     img:"mahalaxmi.jpeg",
+    description:"The Shri Mahalakshmi Temple of Kolhapur in Maharashtra, India, is one of the Shakti Peethas also called Dakshin Kashi, listed in various puranas of Hinduism. According to these writings, a shakti peetha is a place associated with Shakti, the goddess of power. The Kolhapur peetha is of special religious significance, being one of the six places where it is believed one can either obtain salvation from desires or have them fulfilled. The temple takes its name from Mahalakshmi, the consort of Vishnu, and it is believed that the divine couple reside in the area. "},
+    {name:"Ashtavinayak Temples", 
+     img:"vinayak.jpeg",
+    description:"The Ashtavinayak Temples are a pilgrimage of eight ancient, self-manifested Lord Ganesha shrines in Maharashtra, India, each with unique legends and forms, symbolizing wisdom and obstacle removal, with the journey typically starting and ending at the Moreshwar Temple in Morgaon, promising prosperity and spiritual fulfillment for devotees. "},
+    {name:"Shirdi Sai Baba Temple",
+ img:"shirdi.jpg ",
+    description:"The Shirdi Sai Baba Temple in Shirdi, Maharashtra, is a major pilgrimage site housing the tomb (Samadhi) of the revered saint, Sai Baba, drawing millions seeking spiritual solace and miracles, featuring key areas like Dwarkamai Mosque, Chavadi, and Gurusthan, offering Prasad, accommodation, and governed by the Shri Saibaba Sansthan Trust, symbolizing faith (Shraddha) and patience (Saburi) for devotees of all backgrounds. "},],
+                places: [
+                    {name:"Gateway of India, Mumbai", 
+                     img:"india.jpeg ",
+    description:"India Gate in New Delhi is a majestic 42-meter-high triumphal arch, designed by Sir Edwin Lutyens, honoring over 70,000 Indian soldiers who died in World War I and the Third Anglo-Afghan War, with their names inscribed on its walls; it's a prominent war memorial and landmark, featuring the eternal flame (Amar Jawan Jyoti) and lush surrounding lawns, making it a significant site for remembrance and recreation.  "},
+    {name:"Ajanta and Ellora Caves", 
+     img:"ajanta.jpg ",
+    description:"The Ajanta and Ellora Caves in Maharashtra, India, are ancient rock-cut cave complexes and UNESCO World Heritage Sites, famous for their stunning Buddhist, Hindu, and Jain art, architecture, and sculptures, showcasing India's religious harmony from the 2nd century BCE to 10th century CE, with Ajanta known for Buddhist murals and Ellora for monolithic Kailasa Temple and diverse faiths. "},
+    {name:"Lonavala and Khandala", 
+     img:" lonavala.jpeg",
+    description:" Lonavala and Khandala are popular, scenic twin hill stations in Maharashtra's Western Ghats, known for lush green valleys, waterfalls, and misty hills, serving as favorite weekend getaways from Mumbai and Pune. These spots offer dense forests, historical forts like Lohagad and Visapur, viewpoints like Tiger's Leap (Lonavala) and Duke's Nose (Khandala), and are famous for their fresh, sweet 'chikki' candy."},
+    {name:"Mahabaleshwar", 
+     img:"mahabaleshwar.jpg",
+    description:"Mahabaleshwar is a lush, cool hill station in Maharashtra's Western Ghats, known as the Queen of Hill Stations, famous for its panoramic valley views, dense forests, Venna Lake, Venna Lake, Arthur's Seat, and its origin point for five rivers (Krishna, Koyna, Venna, Savitri, Gayatri). It's a popular tourist spot for its strawberry farms, historic temples, waterfalls, and trekking opportunities, offering a blend of nature, history, and adventure."},
+    {name:"Elephanta Caves",
+     img:"elephanta.jpeg",
+    description:"The Elephanta Caves are a UNESCO World Heritage Site on Elephanta Island near Mumbai, consisting of rock-cut temples dating from the 5th to 8th centuries. The site is split into Hindu and Buddhist cave complexes, with the Hindu caves being dedicated to Lord Shiva and featuring sculptures from his mythology. Visitors can reach the island via a ferry from Mumbai's Gateway of India, and the main attraction is the Trimurti, a three-headed representation of Shiva. "},
+    {name: "Tadoba National Park", 
+     img:"tadoba.jpg",
+    description:"Tadoba National Park, also known as Tadoba Andhari Tiger Reserve (TATR), is Maharashtra's oldest and largest national park, a premier tiger destination in India famous for its dense forests, rich biodiversity, and high tiger density, protecting diverse species like leopards, sloth bears, sambar, and marsh crocodiles, set within the Chandrapur district, offering thrilling safaris from October to June. "},
+    {name:"Matheran",
+ img:"matheran.jpg ",
+    description:"Matheran is a charming, eco-friendly hill station in Maharashtra, known for being Asia's only automobile-free town, located in the Western Ghats. It's popular for its lush green landscapes, pollution-free environment, historical colonial heritage, and numerous viewpoints and trekking opportunities. Visitors can reach the town via a narrow-gauge toy train from Neral."},],
+                dance: {
+                    name: "Lavani",
+                    images: ["l.jpeg","l1.jpg","l2.jpg","l3.jpeg"],
+                    description: "Lavani is a traditional folk dance form of Maharashtra, known for its powerful rhythm and fast tempo. Performed primarily by women, it combines traditional songs with dance movements. The dancers wear nine-yard-long saris in bright colors and heavy jewelry. The dance is characterized by bold expressions and energetic movements, often narrating stories of social and political nature. The music is provided by the dholki (drum), creating an infectious rhythm."
+                }
+            },
+            "PUNJAB": {
+                bg:"punjab.jpeg",
+                history: "Punjab, the Land of Five Rivers, has a rich agricultural heritage. The region saw the rise of Sikhism under Guru Nanak Dev Ji in the 15th century. Punjab was divided during the 1947 partition between India and Pakistan. The state witnessed the Green Revolution in the 1960s, transforming Indian agriculture. Punjab is known for its warrior tradition, vibrant culture, and significant contributions to India's freedom struggle.Punjab's history spans ancient civilizations (Indus Valley), Vedic times (land of seven rivers), empires (Mauryan, Gupta, Mughal), the rise of Sikhism (Guru Nanak, Khalsa established by Guru Gobind Singh), the powerful Sikh Kingdom (Maharaja Ranjit Singh), British annexation, and finally, the traumatic 1947 Partition that divided the region into Indian and Pakistani Punjab, leading to the creation of modern Indian Punjab in 1966.",
+                temples: [
+                    {name:"Golden Temple, Amritsar", 
+                     img:"golden.jpg",
+    description:"The Golden Temple Complex in Amritsar, also known as Sri Harmandir Sahib, is Sikhism's most sacred shrine, featuring a stunning gold-plated sanctuary set in the holy Amrit Sarovar (Pool of Nectar) with causeways connecting it to the marble-clad complex, symbolizing equality, unity, and spiritual serenity, attracting millions for its unique architecture blending Islamic and Hindu styles, profound history, and open, welcoming atmosphere for all faiths."},
+    {name:"Durgiana Temple, Amritsar",
+     img:"durgiana.jpg",
+    description:"Durgiana Temple in Amritsar is a significant Hindu temple dedicated to Goddess Durga, famous for its architecture mirroring the Sikh Golden Temple, featuring domes, canopies, and ornate designs, earning it nicknames like Silver Temple due to its silver-plated doors and also called Lakshmi Narayan Temple, serving as a major pilgrimage site for Hindus with rich history and cultural significance."},
+    {name: "Anandpur Sahib",
+     img:"anandpur.jpg",
+    description:"Anandpur Sahib, the Holy City of Bliss, is a sacred Sikh pilgrimage site in Punjab, India, near the Sutlej River, famous as the place where Guru Gobind Singh founded the Khalsa Panth in 1699, establishing Takht Sri Kesgarh Sahib, one of Sikhism's five temporal seats (Takhts). Established by Guru Tegh Bahadur in 1665 as Chak Nanaki, it's a vital center for Sikh history, culture, and spirituality, featuring numerous historic gurdwaras and hosting the grand Hola Mohalla festival. "},
+    {name: "Fatehgarh Sahib", 
+     img:"fatehgarh.jpeg",
+    description:"Fatehgarh Sahib is a historic city and district in Punjab, India, famous as a major Sikh pilgrimage site, commemorating the martyrdom of Guru Gobind Singh's young sons, Sahibzada Fateh Singh and Sahibzada Zorawar Singh, who were bricked alive here by the Mughals. Named after Fateh Singh, the district headquarters (Sirhind) is rich in Sikh history, featuring prominent Gurdwaras like Gurudwara Fatehgarh Sahib and Jyoti Swaroop Sahib, attracting large gatherings like the annual Jor Mela in December, and is known for its agricultural and industrial base, including Mandi Gobindgarh, India's Steel Town. "},
+    {name:"Goindwal Sahib",
+ img:"goindwal.jpg",
+    description:"Goindwal Sahib is a historic Sikh pilgrimage town in Punjab, India, known as the first center of Sikhism established by Guru Amar Das, the third Sikh Guru, featuring the significant Baoli Sahib (an 84-step well) where devotees believe reciting Japji Sahib after bathing grants salvation, and also notable as the birthplace of Guru Arjan Dev, making it a deeply spiritual and historically rich site. "},],
+                places: [
+                    {name:"Golden Temple Complex, Amritsar", 
+                     img:"golden.jpg",
+    description:"The Golden Temple Complex in Amritsar, also known as Sri Harmandir Sahib, is Sikhism's most sacred shrine, featuring a stunning gold-plated sanctuary set in the holy Amrit Sarovar (Pool of Nectar) with causeways connecting it to the marble-clad complex, symbolizing equality, unity, and spiritual serenity, attracting millions for its unique architecture blending Islamic and Hindu styles, profound history, and open, welcoming atmosphere for all faiths. "},
+    {name:"Wagah Border", 
+     img:"wagah.jpg ",
+    description:"The Wagah Border is the only road crossing between India and Pakistan, famous for its spectacular daily Beating Retreat military ceremony where soldiers from both nations perform synchronized, high-kicking marches, flag lowering, and intense salutes, drawing large patriotic crowds in a unique display of nationalism and border tradition. Located near Amritsar (India) and Lahore (Pakistan), it's a significant cultural landmark symbolizing the shared history and tense relationship between the two countries, especially popular with tourists and locals alike."},
+    {name:"Jallianwala Bagh",
+     img:"jallianwala.jpeg ",
+    description:"Jallianwala Bagh is a historic garden and memorial in Amritsar, Punjab, India, originally a garden for the Jallewalia sardar, but now famous as the site of the 1919 Jallianwala Bagh massacre. The site has been developed into a memorial with a flame of liberty, a museum, and a gallery to commemorate the victims of the massacre, which occurred when troops under British General Reginald Dyer fired on a peaceful crowd of unarmed men, women, and children."},
+    {name: "Chandigarh ", 
+     img:"chandigarh.jpeg",
+    description:"Chandigarh, India's City Beautiful, is a unique, meticulously planned city designed by Le Corbusier, serving as the joint capital for Punjab & Haryana, known for its modern architecture, green spaces, and unique grid-like structure with self-sufficient sectors. It's famous for landmarks like Sukhna Lake & Rock Garden, blending urban design with nature, offering a high quality of life, and housing major administrative buildings like the High Court and Assembly."},
+    {name:"Patiala",
+     img:"patiala.jpeg",
+    description:"Patiala is a historic Royal City in southeastern Punjab, India, known as the former capital of the princely state of Patiala, founded by Ala Singh around his Qila Mubarak fort in 1763, blending rich Sikh heritage, vibrant Patialavi culture (famous for its unique salwar, turban, and cuisine) with architectural marvels like palaces and gardens, and serving as a cultural, educational (with Punjabi University), and industrial hub in the Malwa region."},
+    {name: "Ludhiana", 
+     img:"ludhiana.jpeg ",
+    description:"Ludhiana, Punjab, India, is the state's largest city, known as the Manchester of India for its booming textile and hosiery industry, making it a major industrial hub for woolens and garments, rich in Punjabi culture, famous for food like Chhole Bhature, and located on the historic Grand Trunk Road. Founded in the 15th century by the Lodi dynasty, it's a vibrant economic center with a blend of traditional and modern life, actively developing as a smart city."},
+    {name:"Kapurthala",
+ img:"kapurthala.jpeg ",
+    description:"Kapurthala, known as the Paris of Punjab, is a historic city in India's Punjab state, famed for its princely past under the Ahluwalia rulers, showcased through unique French-inspired and Indo-Saracenic architecture like the Jagatjit Palace and Moorish Mosque. It serves as the administrative headquarters for Kapurthala District, a region rich in cultural heritage, palaces, gardens, and natural sites like the Kanjli Wetland."},],
+                dance: {
+                    name: "Bhangra and Giddha",
+                    images: ["bg1.jpg","bg2.jpg","bg3.jpeg","bg4.jpeg"],
+                    description: "Bhangra is a lively folk dance performed by men, originally celebrating the harvest season. It features energetic movements, jumps, and coordinated group formations, accompanied by the dhol drum. Giddha is the female counterpart, where women perform graceful movements in a circle, clapping and singing traditional folk songs (Boliyan). Both dances are characterized by colorful traditional attire, infectious energy, and celebratory spirit. Bhangra has gained global popularity and is now performed at celebrations worldwide."
+                }
+            },
+            "WEST BENGAL": {
+                bg:"westbengal.jpg",
+                history: "West Bengal has been a center of culture, art, and literature. The region was ruled by various dynasties including the Mauryas, Guptas, and Palas. Kolkata (formerly Calcutta) served as the capital of British India until 1911. The Bengal Renaissance in the 19th century saw remarkable contributions in literature, art, and social reforms. The state was formed on November 1, 1956, and has produced numerous Nobel laureates and cultural icons.West Bengal's history spans ancient kingdoms (Anga, Gauda), rule under major Indian empires (Mauryan, Gupta, Pala), and medieval Sultanates, evolving into a key British colonial hub via the East India Company, experiencing peasant revolts like the Indigo Movement, and culminating in its partition post-Independence to form modern West Bengal, known for its rich culture, education, and resilience.",
+                temples: [
+                    {name:"Kalighat Temple, Kolkata",
+                    img:"kali1.jpeg ",
+    description:" Kalighat Temple in Kolkata is a highly revered Hindu shrine, one of the 51 Shakti Peethas, dedicated to Goddess Kali, located by the Hooghly River; it's famous for its unique idol with gold tongue and three eyes, rich history linked to Sati's body parts, traditional Bengali architecture with bent roofs, and vibrant atmosphere during festivals like Kali Puja, attracting millions of devotees daily. "},
+    {name: "Dakshineswar Temple",
+    img:"dakshineswar.jpg",
+    description:"The Dakshineswar Kali Temple is a significant 19th-century Hindu temple in Kolkata, West Bengal, dedicated to Goddess Kali (Bhavatarini), famous for its Bengali 'Nava-ratna' (nine-spired) architecture on the Hooghly River bank, intricate carvings, and its deep spiritual connection to mystic-saint Ramakrishna Paramahamsa, attracting devotees with its serene atmosphere and complex of shrines for various deities."},
+    {name: "Belur Math", 
+    img:"belur.jpg",
+    description:"Belur Math, near Kolkata, India, is the headquarters for the Ramakrishna Math and Mission, founded by Swami Vivekananda as a spiritual center emphasizing unity of religions, social service, and harmony, notable for its unique architecture blending Hindu, Islamic, Christian, and Buddhist styles, housing temples, museums, and serving as a hub for monks and spiritual seekers. "},
+    {name:"Tarapith Temple", 
+    img:" tarapith.jpg",
+    description:"Tarapith Temple in West Bengal is a significant Hindu pilgrimage site, famous for its Tantric worship of Goddess Tara, a fierce aspect of the Divine Mother, considered a powerful center for spiritual practices and a Siddha Peeth where the goddess is worshipped with blood offerings (historically). Located in Birbhum district, it's known for its unique architecture, association with the great saint Sadhak Bamakhyapa, and proximity to the cremation grounds (Maha Shasan). "},
+    {name:"Birla Mandir, Kolkata",
+     img:"birla.jpg",
+    description:"The Birla Mandir in Kolkata, located in Ballygunge on Ashutosh Chowdhury Avenue, is a beautiful white marble temple dedicated primarily to Radha-Krishna, built by the industrialist Birla family, known for its peaceful atmosphere, blend of traditional architecture, and intricate carvings, serving as a significant spiritual and tourist site for silent prayers and appreciation of art. "},
+],
+                places: [
+                    {name:"Victoria Memorial, Kolkata",
+                    img:"victoria.jpeg",
+    description:"The Victoria Memorial in Kolkata is a grand marble monument and museum built between 1906-1921 to honor Queen Victoria, serving as an iconic landmark blending British and Mughal architecture with lush gardens, showcasing colonial history and art, and attracting millions as a major tourist spot. Envisioned by Lord Curzon, it houses a vast collection of artifacts from the British Raj, with its design reminiscent of the Taj Mahal, featuring white Makrana marble and stunning domes."},
+    {name: "Darjeeling - Queen of Hills",
+    img:"darjeeling.jpg ",
+    description:"Darjeeling - Queen of Hills describes this famous Indian hill station in West Bengal, known for its stunning Himalayan views (especially Mount Kanchenjunga), lush tea gardens producing world-renowned tea, colonial charm, and the UNESCO-listed Darjeeling Himalayan Railway (Toy Train), offering a magical blend of natural beauty, culture, and nostalgic adventure. "},
+    {name: "Sundarbans National Park", 
+    img:"sundarbans.jpg ",
+    description:"Sundarbans National Park, a UNESCO World Heritage site in West Bengal, India, protects the world's largest mangrove forest, a unique ecosystem formed by the Ganges, Brahmaputra, and Meghna rivers. Famous for its Royal Bengal Tigers, saltwater crocodiles, dolphins, and diverse birdlife, it's a maze of tidal waterways, mudflats, and islands, crucial for biodiversity and home to unique salt-tolerant flora like the Sundari tree. This dynamic delta region is vital for conservation, facing challenges from its complex geography and human interaction, despite efforts like masks and awareness programs to mitigate tiger-human conflict. "},
+    {name:"Howrah Bridge",
+    img:"howrah.jpeg ",
+    description:"The Howrah Bridge (Rabindra Setu) in Kolkata is a famous cantilever bridge over the Hooghly River, known as the busiest of its kind, connecting Howrah & Kolkata, built without nuts/bolts using rivets, carrying huge daily traffic (vehicles & pedestrians) and recognized for its robust steel structure and engineering marvel, completed in 1943."},
+    {name: "Kalimpong",
+    img:"kali.jpeg",
+    description:"Kalimpong is a charming Himalayan hill station in West Bengal, India, known for its temperate climate, stunning views of Mt. Kanchenjunga, vibrant flower nurseries, and rich cultural blend of Lepcha, Bhutia, Tibetan, and Nepalese influences. Perched on a ridge above the Teesta River, it offers tranquil walks, Buddhist monasteries like Zang Dhok Palri, colonial architecture, and opportunities for hiking, rafting, and experiencing unique handicrafts and local cuisine, making it a quieter alternative to nearby Darjeeling. "},
+    {name: "Digha Beach", 
+    img:"digha.jpg ",
+    description:"Digha Beach, West Bengal's popular seaside resort known as the Brighton of the East, offers a long, shallow, sandy shore with gentle waves, perfect for sunrises, sunsets, and calm swimming, enhanced by beautiful Casuarina trees, with New Digha being a cleaner, man-made extension popular for water sports and tranquility. "},
+    {name:"Shantiniketan",
+     img:"shanti.jpeg ",
+    description:" Shantiniketan, meaning abode of peace, is a unique town and educational institution in West Bengal, India, founded by the Tagore family, notably Rabindranath Tagore, who expanded his father Debendranath's vision into the world-renowned Visva-Bharati University (1921).It's a UNESCO World Heritage site known for its harmonious blend of Indian and Western traditions, focus on nature, arts, and holistic education, fostering creativity and global understanding through its innovative teaching and vibrant cultural festivals like Poush Mela."},
+],
+                dance: {
+                    name: "Chhau Dance",
+                    images: ["ch.jpg", "ch1.jpg ", "ch2.jpg ", "ch3.jpg "],
+                    description: "Chhau is a semi-classical Indian dance with martial and tribal traditions. Originating from eastern India, particularly West Bengal, the dance combines martial arts movements with folk traditions. Performers wear elaborate masks and colorful costumes, depicting stories from Hindu epics. The dance requires immense physical strength and flexibility, featuring acrobatic movements, jumps, and warrior-like poses. It is performed during spring festivals and celebrates heroism and mythology."
+                }
+            },
+            
+"KARNATAKA": {
+    bg:"karnataka.jpg",
+                history: "Karnataka has a glorious history spanning over two millennia. The region was ruled by powerful dynasties like the Kadambas, Chalukyas, Rashtrakutas, Hoysalas, and the Vijayanagara Empire. The state is known for its architectural marvels, including temples and palaces. Bangalore, the capital, has emerged as the IT hub of India. Karnataka was formed on November 1, 1956, and is known for its contributions to art, culture, and classical music.Karnataka's history spans millennia, from Stone Age tools to the powerful Vijayanagara Empire and modern industrial hub, showcasing rich Dravidian roots, significant contributions from dynasties like the Chalukyas, Rashtrakutas, and Hoysalas (famous for temples at Badami, Aihole, Pattadakal, Hampi), and its evolution from the princely state of Mysore into the unified Karnataka in 1973, named for its lofty land.",
+                temples: [
+                    {name:"Virupaksha Temple, Hampi",
+                    img:"virupaksha.jpeg",
+    description:"The Virupaksha Temple in Hampi, a UNESCO World Heritage Site, is an ancient, continuously functioning 7th-century Hindu temple dedicated to Lord Shiva (as Virupaksha), known for its towering gopuram, intricately carved pillars, mandapas with ceiling paintings, and unique pinhole camera effect illustrating optics, showcasing a blend of history, devotion, and architectural brilliance built over centuries by rulers like the Vijayanagara kings.  "},
+    {name: "Murudeshwar Temple",
+    img:"murudeshwar.jpg ",
+    description:"The Murudeshwar Temple in coastal Karnataka is a famous Hindu shrine dedicated to Lord Shiva, renowned for its stunning Dravidian architecture, the world's second-tallest Shiva statue (123 ft), and a colossal 20-story Raja Gopuram (gateway), surrounded by the Arabian Sea on three sides, making it a major pilgrimage and tourist spot with deep legends tied to Ravana. "},
+    {name: "Gokarna Temples",
+    img:"gokarna.jpg ",
+    description:"Gokarna's temples are ancient, sacred Hindu sites, notably the Mahabaleshwar Temple housing the revered Atmalinga (Shiva Linga) with Dravidian architecture, and nearby spiritual spots like the sacred Koti Teertha pond, blending deep spirituality with a vibrant beach culture, making it a unique pilgrimage town."},
+    {name:"Udupi Krishna Temple",
+    img:"udipi.jpg",
+    description:"The Krishnapur Matha or Krishnapur Mutt in some records and literature is a Madhwa Vaishnava monastery. It is one of the Ashta Mathas of Udupi founded by Dvaita philosopher Madhvacharya of Udupi. Krishnapur Matha is currently headed by Vidyasagara Theertha.The first swami of this monastery was Janardhana Theertha, who was one of the direct disciples of Madhvacharya. Its presiding deity is Kalingamardhana Krishna.The present swamiji (mathadeesha or peethadipati) of Krishnapura Matha Shri Vidyasagara Theertha ascended paryaya for fourth time on 18 January 2022 and completed his two year term of performing pooje to Lord Krishna at Shri Krishna Matha, Car street, Udupi on 17 January 2024."},
+    {name:"Chamundeshwari Temple, Mysore",
+img:"chamundeshwari.jpg",
+    description:"The Chamundeshwari Temple sits atop Chamundi Hills in Mysore (Mysuru), dedicated to Goddess Chamundeshwari (Durga), the patron deity of the Wodeyar rulers, famous for slaying the demon king Mahishasura, making it a significant Shakti Peetha and offering panoramic city views, featuring Dravidian architecture, a tall gopuram, and a large Nandi statue on the hill. "},
+],
+                places: [
+                    {name:"Mysore Palace",
+                img:"mysore.jpeg ",
+    description:"Mysore Palace (Amba Vilas Palace) is a stunning Indo-Saracenic architectural marvel, a blend of Indian, Islamic, and Gothic styles, featuring domes, towers, grand arches, intricate carvings in sandalwood/ivory, stained glass, opulent halls like the Durbar Hall with its jeweled throne, and stunning nighttime illumination with thousands of bulbs, serving as a magnificent museum of the Wodeyar Dynasty's royal heritage. "},
+    {name: "Hampi - UNESCO World Heritage Site",
+    img:"hampi.jpeg ",
+    description:"Hampi is a UNESCO World Heritage Site in Karnataka, India, featuring the grand ruins of the Vijayanagara Empire's capital (14th-16th centuries), known for its stunning temples (like Virupaksha & Vitthala), palaces, markets, and unique boulder-strewn landscapes along the Tungabhadra River, showcasing exquisite Vijayanagara architecture with Dravidian/Chalukyan influences, including musical pillars and the iconic stone chariot, representing a pinnacle of South Indian art and history.  "},
+    {name: "Coorg - Scotland of India",
+    img:"coorg.jpg",
+    description:"Coorg - Scotland of India refers to Kodagu, a picturesque district in Karnataka known for its rolling misty hills, dense rainforests, vast coffee & spice plantations, and waterfalls, resembling the Scottish Highlands; early British settlers, many of whom were Scottish, named it so due to these similar landscapes, making it a popular hill station for trekking, adventure, and experiencing rich Kodava culture. "},
+    {name: "Bangalore - Silicon Valley of India",
+    img:"silicon.jpg ",
+    description:"Bangalore - Silicon Valley of India describes Bengaluru (Bangalore) as India's premier hub for Information Technology (IT), software, and startups, earning the nickname due to its massive IT exports, concentration of tech giants (Google, Amazon, Infosys, Wipro), world-class talent, research institutions (IISc, IIMB), and vibrant innovation ecosystem, paralleling California's Silicon Valley. It's a major economic driver, known for its tech parks, skilled workforce, and status as the nation's leading IT exporter.  "},
+    {name: "Jog Falls", 
+    img:"jog.jpg",
+    description:"Jog Falls in Karnataka, India, is a spectacular, high-plunge waterfall on the Sharavathi River, dropping 253 meters (830 ft) in four cascades (Raja, Rani, Roarer, Rocket) and is breathtaking during the monsoon (July-Sept) when water flow is immense. It's a major tourist spot in the Shimoga district, known for its natural beauty, but visitors should note it's cash-only and renovation work has occurred, so check current conditions. "},
+    {name:"Bandipur National Park", 
+    img:"bandipur.jpg ",
+    description:"Bandipur National Park is a wildlife sanctuary in Karnataka, India, known for its significant tiger and Asian elephant populations, and is part of the Nilgiri Biosphere Reserve. It's a popular destination for ecotourism, offering jungle safaris and is bordered by other protected areas like Wayanad National Park, Nagarhole National Park, and Mudumalai National Park. The park's ecosystem includes a mix of dry and moist deciduous forests and is situated in the Western Ghats mountain range."},
+    {name:"Gokarna Beaches",
+img:"gokarna1.jpeg",
+    description:"Gokarna's beaches are famous for combining spiritual vibes with natural beauty, offering a mix of lively and secluded spots like Om Beach (water sports, Om shape), Kudle Beach (peaceful, sunsets, cafes), and crescent-shaped Half Moon Beach (kayaking, romance). Other gems include the pristine Paradise Beach, the secluded Belekan Beach, and the bustling Gokarna Main Beach near the temple, catering to trekkers, yogis, and beach lovers with activities from surfing and jet-skiing to yoga and quiet contemplation."},
+],
+                dance: {
+                    name: "Yakshagana",
+                    images: ["ya.jpeg ", "ya1.jpeg ", "ya2.jpg ","ya3.jpg"],
+                    description: "Yakshagana is a traditional theater form combining dance, music, dialogue, costume, makeup, and stage techniques. Unique to Karnataka, it is performed typically from dusk to dawn. The elaborate costumes are made of wood, cloth, and lightweight materials. The makeup is colorful and distinctive, representing different characters from Hindu epics. Performances include powerful dance movements, acrobatics, and dramatic expressions, accompanied by traditional musical instruments like chande and maddale."
+                }
+            }
+        };
+
+        const homePage = document.getElementById('homePage');
+        const detailsPage = document.getElementById('detailsPage');
+        const subcategoryPage = document.getElementById('subcategoryPage');
+        const statesGrid = document.getElementById('statesGrid');
+
+        let currentState = '';
+
+        function renderStates() {
+            statesGrid.innerHTML = '';
+            Object.keys(statesData).forEach(state => {
+                const card = document.createElement('div');
+                card.className = 'state-card';
+                card.innerHTML = `
+                    <h2>${state}</h2>
+                    <p>Click to explore the heritage</p>
+                `;
+                card.onclick = () => showStateDetails(state);
+                statesGrid.appendChild(card);
+            });
+        }
+
+       function showStateDetails(state) {
+    currentState = state;
+    const data = statesData[state];
+    detailsPage.style.background = `url('${data.bg}') no-repeat center center / cover`;
+
+    detailsPage.innerHTML = `
+        <button class="back-btn" onclick="goHome()">← Back to Home</button>
+        <h2 class="state-title">${state}</h2>
+
+        <div class="category-grid">
+            <div class="category-card" onclick="showHistory()">
+                <h3>📜 History</h3>
+                <p>About the state</p>
+            </div>
+            
+            <div class="category-card" onclick="showTemples()">
+                <h3>🛕 Temples</h3>
+                <p>Explore the famous temples and religious sites</p>
+            </div>
+            
+            <div class="category-card" onclick="showPlaces()">
+                <h3>🏞️ Tourist Places</h3>
+                <p>Discover beautiful tourist destinations</p>
+            </div>
+            
+            <div class="category-card" onclick="showDance()">
+                <h3>💃 Traditional Dance</h3>
+                <p>Learn about the classical dance forms</p>
+            </div>
+        </div>
+    `;
+
+    homePage.style.display = 'none';
+    detailsPage.classList.add('active');
+}
+
+
+        function showHistory() {
+            const data = statesData[currentState];
+            subcategoryPage.innerHTML = `
+                <button class="back-btn" onclick="backToDetails()">← Back</button>
+                <h2 class="subcategory-title">History of ${currentState}</h2>
+                <div class="content-section">
+                    <p>${data.history}</p>
+                </div>
+            `;
+            detailsPage.classList.remove('active');
+            subcategoryPage.classList.add('active');
+        }
+
+      function showTemples() {
+    const data = statesData[currentState];
+
+    subcategoryPage.innerHTML = `
+        <button class="back-btn" onclick="backToDetails()">← Back</button>
+        <h2 class="subcategory-title">Famous Temples in ${currentState}</h2>
+
+        <div id="templeGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+            ${
+              data.temples.map((temple, index) => `
+                <div onclick="showTempleDescription(${index})"
+                     style="background:white;border-radius:12px;padding:15px;text-align:center;cursor:pointer;transition:0.3s;">
+                    
+                    <img src="${temple.img}" 
+                         style="width:100%;height:180px;object-fit:cover;border-radius:10px;">
+                    
+                    <h3 style="margin-top:10px;">🛕 ${temple.name}</h3>
+                </div>
+              `).join('')
+            }
+        </div>
+
+        <div id="templeDetails" style="margin-top:30px;"></div>
+    `;
+
+    detailsPage.classList.remove('active');
+    subcategoryPage.classList.add('active');
+}
+
+     function showTempleDescription(index) {
+    const temple = statesData[currentState].temples[index];
+
+    templePage.innerHTML = `
+        <button class="back-btn" onclick="backToTemples()">← Back</button>
+
+        <div style="
+            background:white;
+            max-width:1100px;
+            margin:auto;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+            text-align:center;
+        ">
+            <img src="${temple.img}" 
+                 style="width:100%;height:500px;object-fit:cover;border-radius:10px;">
+
+            <h2 style="margin-top:15px;color:DarkMagenta;">${temple.name}</h2>
+
+            <p style="margin-top:15px;font-size:1.2em;line-height:1.7;">
+                ${temple.description || "Description not available."}
+            </p>
+        </div>
+    `;
+    subcategoryPage.classList.remove("active");
+    templePage.classList.add("active");
+}
+function showPlaces() {
+    const data = statesData[currentState];
+
+    subcategoryPage.innerHTML = `
+        <button class="back-btn" onclick="backToDetails()">← Back</button>
+        <h2 class="subcategory-title">Famous Places in ${currentState}</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+            ${data.places.map((place, i) => `
+                <div onclick="showPlaceDescription(${i})"
+                     style="background:white;border-radius:12px;padding:15px;text-align:center;cursor:pointer;">
+                    <img src="${place.img}" style="width:100%;height:180px;object-fit:cover;border-radius:10px;">
+                    <h3 style="margin-top:10px;">${place.name}</h3>
+                </div>
+            `).join('')}
+        </div>
+    `;
+
+    detailsPage.classList.remove('active');
+    subcategoryPage.classList.add('active');
+}
+
+function showPlaceDescription(index) {
+    const place = statesData[currentState].places[index];
+
+    placePage.innerHTML = `
+        <button class="back-btn" onclick="backToPlaces()">← Back</button>
+
+        <div style="
+            background:white;
+            padding:25px;
+            max-width:1100px;
+            margin:auto;
+            border-radius:12px;
+        ">
+            <img src="${place.img}" 
+                 style="width:100%;height:500px;object-fit:cover;border-radius:12px;">
+
+            <h2 style="margin-top:20px;color:DarkMagenta;text-align:center;">
+                ${place.name}
+            </h2>
+
+            <p style="
+                margin-top:15px;
+                font-size:1.2em;
+                line-height:1.7;
+                text-align:justify;
+            ">
+                ${place.description}
+            </p>
+        </div>
+    `;
+
+    subcategoryPage.classList.remove("active");
+    placePage.classList.add("active");
+}
+
+
+    function showDance() {
+    const data = statesData[currentState];
+
+    subcategoryPage.innerHTML = `
+        <button class="back-btn" onclick="backToDetails()">← Back</button>
+        <h2 class="subcategory-title">Traditional Dance of ${currentState}</h2>
+
+        <div style="max-width:1500px;margin:auto;background:white;padding:20px;border-radius:15px;">
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-bottom:20px;">
+                ${
+                    data.dance.images
+                        .map(img => `
+                            <img src="${img}" 
+                                 style="width:100%;height:400px;object-fit:cover;border-radius:12px;">
+                        `)
+                        .join('')
+                }
+            </div>
+
+            <h3 style="text-align:center;color:DarkMagenta;">💃 ${data.dance.name}</h3>
+            <p style="font-size:1em;line-height:1.6;text-align:center;">
+                ${data.dance.description}
+            </p>
+        </div>
+    `;
+
+    detailsPage.classList.remove('active');
+    subcategoryPage.classList.add('active');
+}
+function backToTemples() {
+    templePage.classList.remove("active");
+    subcategoryPage.classList.add("active");
+}
+function backToPlaces() {
+    placePage.classList.remove("active");
+    subcategoryPage.classList.add("active");
+}
+
+        function backToDetails() {
+            subcategoryPage.classList.remove('active');
+            detailsPage.classList.add('active');
+        }
+
+        function goHome() {
+            homePage.style.display = 'block';
+            detailsPage.classList.remove('active');
+            subcategoryPage.classList.remove('active');
+        }
+
+        renderStates();
+    </script>
+</body>
+</html>
